@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "model" {
+  class City {
+    - id: String
+    - name: String
+    - x: double
+    - y: double
+  }
+
+  class Route {
+    - fromId: String
+    - toId: String
+    - distance: double
+  }
+
+  class TravelGraph {
+    - citiesById: Map<String, City>
+    - adjacency: Map<String, List<Route>>
+    + addCity(city: City)
+    + addBidirectionalRoute(fromId: String, toId: String, distance: double)
+    + shortestPath(startId: String, endId: String): PathResult
+  }
+
+  class PathResult {
+    - found: boolean
+    - path: List<City>
+    - totalDistance: double
+  }
+}
+
+package "service" {
+  class GraphService {
+    - graph: TravelGraph
+    + addCity(name: String, x: double, y: double): City
+    + addRouteBidirectional(fromId: String, toId: String, distance: double)
+    + shortestPath(fromId: String, toId: String): PathResult
+  }
+}
+
+package "persistence" {
+  interface GraphPersistence {
+    + load(): TravelGraph
+    + save(graph: TravelGraph)
+  }
+
+  class SQLiteGraphPersistence
+  class JsonGraphPersistence
+}
+
+GraphService --> TravelGraph
+TravelGraph o-- City
+TravelGraph o-- Route
+TravelGraph --> PathResult
+JsonGraphPersistence ..> TravelGraph
+SQLiteGraphPersistence ..> TravelGraph
+@enduml

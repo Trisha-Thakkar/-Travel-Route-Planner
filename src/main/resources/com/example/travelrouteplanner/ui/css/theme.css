@@ -1,0 +1,265 @@
+/* ========================================
+   TRAVEL ROUTE PLANNER - PRODUCTION THEME
+   Modern, premium design with animations
+   ======================================== */
+
+/* Root Variables */
+.root {
+  -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+  -fx-base: #fafafa;
+  -fx-background: #fafafa;
+  -fx-accent: #FF6A00;
+  -fx-focus-color: #FF6A00;
+  -fx-faint-focus-color: rgba(255, 106, 0, 0.2);
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  -fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);
+  -fx-border-color: #e9ecef;
+  -fx-border-width: 0 1 0 0;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 2, 0);
+}
+
+/* ========== RIGHT PANEL ========== */
+.right-panel {
+  -fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);
+}
+
+.right-panel-scroll {
+  -fx-background-color: transparent;
+  -fx-border-color: #e9ecef;
+  -fx-border-width: 0 0 0 1;
+}
+
+.right-panel-scroll>.viewport {
+  -fx-background-color: transparent;
+}
+
+/* ========== TYPOGRAPHY ========== */
+.section-title {
+  -fx-font-size: 18px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #1a1a2e;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 2, 0, 0, 1);
+}
+
+.hint {
+  -fx-text-fill: #6c757d;
+  -fx-font-size: 12px;
+  -fx-font-style: italic;
+}
+
+.total {
+  -fx-font-weight: 800;
+  -fx-font-size: 16px;
+  -fx-text-fill: #FF6A00;
+}
+
+/* ========== BUTTONS ========== */
+.button {
+  -fx-background-color: linear-gradient(to bottom, #FF7B1F, #FF6A00);
+  -fx-text-fill: white;
+  -fx-font-weight: 700;
+  -fx-font-size: 13px;
+  -fx-background-radius: 8;
+  -fx-padding: 10 16 10 16;
+  -fx-cursor: hand;
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.35), 6, 0, 0, 2);
+}
+
+.button:hover {
+  -fx-background-color: linear-gradient(to bottom, #FF8C3A, #FF7B1F);
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.5), 10, 0, 0, 3);
+}
+
+.button:pressed {
+  -fx-background-color: linear-gradient(to bottom, #E65C00, #FF6A00);
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.2), 4, 0, 0, 1);
+}
+
+.button:disabled {
+  -fx-background-color: #ccc;
+  -fx-text-fill: #888;
+  -fx-effect: none;
+  -fx-cursor: default;
+}
+
+.button-icon {
+  -fx-fill: white;
+}
+
+/* ========== TEXT FIELDS ========== */
+.text-field {
+  -fx-background-color: white;
+  -fx-border-color: #dee2e6;
+  -fx-border-width: 1.5;
+  -fx-border-radius: 6;
+  -fx-background-radius: 6;
+  -fx-padding: 8 12 8 12;
+  -fx-font-size: 13px;
+}
+
+.text-field:focused {
+  -fx-border-color: #FF6A00;
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.25), 6, 0, 0, 0);
+}
+
+/* ========== COMBO BOX ========== */
+.combo-box {
+  -fx-background-color: white;
+  -fx-border-color: #dee2e6;
+  -fx-border-width: 1.5;
+  -fx-border-radius: 6;
+  -fx-background-radius: 6;
+  -fx-padding: 4 8 4 8;
+}
+
+.combo-box:focused {
+  -fx-border-color: #FF6A00;
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.25), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+  -fx-padding: 6 8 6 8;
+}
+
+/* ========== TITLED PANE ========== */
+.titled-pane {
+  -fx-background-color: transparent;
+}
+
+.titled-pane>.title {
+  -fx-background-color: linear-gradient(to right, #fff5ee, #ffffff);
+  -fx-background-radius: 8 8 0 0;
+  -fx-border-color: #f0e0d6;
+  -fx-border-width: 1;
+  -fx-border-radius: 8 8 0 0;
+  -fx-padding: 8 12 8 12;
+}
+
+.titled-pane>.title>.arrow-button {
+  -fx-background-color: transparent;
+}
+
+.titled-pane>.title>.arrow-button>.arrow {
+  -fx-background-color: #FF6A00;
+}
+
+.titled-pane>.content {
+  -fx-background-color: white;
+  -fx-border-color: #f0e0d6;
+  -fx-border-width: 0 1 1 1;
+  -fx-border-radius: 0 0 8 8;
+  -fx-background-radius: 0 0 8 8;
+}
+
+/* ========== LIST VIEW ========== */
+.list-view {
+  -fx-background-color: white;
+  -fx-border-color: #dee2e6;
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+}
+
+.list-view .list-cell {
+  -fx-padding: 8 12 8 12;
+  -fx-font-size: 13px;
+}
+
+.list-view .list-cell:selected {
+  -fx-background-color: linear-gradient(to right, #fff5ee, #ffe4d4);
+  -fx-text-fill: #1a1a2e;
+}
+
+/* ========== TAB PANE ========== */
+.tab-pane>.tab-header-area>.tab-header-background {
+  -fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab {
+  -fx-background-color: transparent;
+  -fx-padding: 10 20 10 20;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab:selected {
+  -fx-background-color: white;
+  -fx-background-radius: 8 8 0 0;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, -2);
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab>.tab-container>.tab-label {
+  -fx-font-weight: 600;
+  -fx-text-fill: #6c757d;
+}
+
+.tab-pane>.tab-header-area>.headers-region>.tab:selected>.tab-container>.tab-label {
+  -fx-text-fill: #FF6A00;
+}
+
+/* ========== SEPARATOR ========== */
+.separator {
+  -fx-opacity: 0.3;
+}
+
+/* ========== CANVAS ========== */
+.canvas-container {
+  -fx-background-color: linear-gradient(to bottom right, #ffffff, #fff8f5, #fff0e8);
+}
+
+/* ========== GRAPH VISUALIZATION ========== */
+.graph-edge {
+  -fx-stroke: rgba(0, 0, 0, 0.15);
+  -fx-stroke-width: 2;
+  -fx-stroke-line-cap: round;
+}
+
+.graph-edge.path-highlight {
+  -fx-stroke: #FF6A00;
+  -fx-stroke-width: 4;
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.5), 8, 0, 0, 0);
+}
+
+.graph-node {
+  -fx-fill: linear-gradient(to bottom right, #ffffff, #fff5ee);
+  -fx-stroke: #FF6A00;
+  -fx-stroke-width: 3;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 6, 0, 0, 2);
+}
+
+.graph-node:hover {
+  -fx-effect: dropshadow(gaussian, rgba(255, 106, 0, 0.4), 12, 0, 0, 3);
+}
+
+.graph-node-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: 700;
+  -fx-fill: #1a1a2e;
+}
+
+/* ========== SCROLLBAR ========== */
+.scroll-bar {
+  -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+  -fx-background-color: #ccc;
+  -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+  -fx-background-color: #aaa;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+  -fx-shape: "";
+  -fx-padding: 0;
+}

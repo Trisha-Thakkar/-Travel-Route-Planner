@@ -1,0 +1,42 @@
+{
+  "cities": [
+    { "id": "DXB-MARINA", "name": "Dubai Marina", "x": 380, "y": 320, "lat": 25.0805, "lon": 55.1403 },
+    { "id": "DXB-BURJ", "name": "Burj Khalifa", "x": 400, "y": 340, "lat": 25.1972, "lon": 55.2744 },
+    { "id": "DXB-MALL", "name": "Dubai Mall", "x": 405, "y": 345, "lat": 25.1985, "lon": 55.2796 },
+    { "id": "DXB-CREEK", "name": "Dubai Creek", "x": 420, "y": 300, "lat": 25.2637, "lon": 55.3088 },
+    { "id": "DXB-AIRPORT", "name": "Dubai Airport (DXB)", "x": 440, "y": 280, "lat": 25.2532, "lon": 55.3657 },
+    { "id": "DXB-PALMJ", "name": "Palm Jumeirah", "x": 360, "y": 340, "lat": 25.1124, "lon": 55.1390 },
+    { "id": "DXB-JBR", "name": "JBR Beach", "x": 370, "y": 330, "lat": 25.0762, "lon": 55.1331 },
+    { "id": "AUH-CORNICHE", "name": "Abu Dhabi Corniche", "x": 140, "y": 420, "lat": 24.4652, "lon": 54.3246 },
+    { "id": "AUH-LOUVRE", "name": "Louvre Abu Dhabi", "x": 120, "y": 400, "lat": 24.5337, "lon": 54.3987 },
+    { "id": "AUH-GRAND", "name": "Sheikh Zayed Grand Mosque", "x": 160, "y": 440, "lat": 24.4128, "lon": 54.4750 },
+    { "id": "AUH-FERRARI", "name": "Ferrari World", "x": 150, "y": 380, "lat": 24.4837, "lon": 54.6072 },
+    { "id": "AUH-YAS", "name": "Yas Island", "x": 180, "y": 370, "lat": 24.4901, "lon": 54.6080 },
+    { "id": "SHJ-AQUA", "name": "Sharjah Aquarium", "x": 460, "y": 260, "lat": 25.3506, "lon": 55.3857 },
+    { "id": "SHJ-MUSEUM", "name": "Sharjah Museum", "x": 450, "y": 270, "lat": 25.3574, "lon": 55.3889 },
+    { "id": "AIN-ZOO", "name": "Al Ain Zoo", "x": 300, "y": 440, "lat": 24.1663, "lon": 55.7605 },
+    { "id": "AIN-OASIS", "name": "Al Ain Oasis", "x": 290, "y": 430, "lat": 24.2172, "lon": 55.7606 },
+    { "id": "RAK-BEACH", "name": "RAK Beach", "x": 520, "y": 180, "lat": 25.7953, "lon": 55.9432 },
+    { "id": "FUJ-FORT", "name": "Fujairah Fort", "x": 590, "y": 300, "lat": 25.1235, "lon": 56.3364 }
+  ],
+  "routes": [
+    { "from": "DXB-MARINA", "to": "DXB-JBR", "distance": 1.5 },
+    { "from": "DXB-JBR", "to": "DXB-PALMJ", "distance": 4.2 },
+    { "from": "DXB-MARINA", "to": "DXB-BURJ", "distance": 18.5 },
+    { "from": "DXB-BURJ", "to": "DXB-MALL", "distance": 0.8 },
+    { "from": "DXB-MALL", "to": "DXB-CREEK", "distance": 12.0 },
+    { "from": "DXB-CREEK", "to": "DXB-AIRPORT", "distance": 8.5 },
+    { "from": "DXB-AIRPORT", "to": "SHJ-AQUA", "distance": 15.0 },
+    { "from": "SHJ-AQUA", "to": "SHJ-MUSEUM", "distance": 2.0 },
+    { "from": "AUH-CORNICHE", "to": "AUH-LOUVRE", "distance": 12.0 },
+    { "from": "AUH-LOUVRE", "to": "AUH-YAS", "distance": 18.0 },
+    { "from": "AUH-YAS", "to": "AUH-FERRARI", "distance": 1.5 },
+    { "from": "AUH-CORNICHE", "to": "AUH-GRAND", "distance": 8.5 },
+    { "from": "AUH-YAS", "to": "DXB-MARINA", "distance": 115.0 },
+    { "from": "DXB-BURJ", "to": "AIN-OASIS", "distance": 125.0 },
+    { "from": "AIN-OASIS", "to": "AIN-ZOO", "distance": 6.0 },
+    { "from": "SHJ-MUSEUM", "to": "RAK-BEACH", "distance": 85.0 },
+    { "from": "RAK-BEACH", "to": "FUJ-FORT", "distance": 95.0 },
+    { "from": "SHJ-AQUA", "to": "FUJ-FORT", "distance": 110.0 }
+  ]
+}

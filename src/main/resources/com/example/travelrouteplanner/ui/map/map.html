@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Route Planner Map</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+      background: #e8e8e8;
+    }
+
+    /* Marker styles */
+    .city-marker {
+      width: 16px !important;
+      height: 16px !important;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .city-marker.start {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .city-marker.end {
+      background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .city-marker.highlighted {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .route-info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // Wait for DOM and Leaflet to be ready
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Create map
+      const map = L.map('map', {
+        center: [25.2, 55.3],
+        zoom: 10,
+        zoomControl: true
+      });
+
+      // Add OpenStreetMap tiles (most reliable)
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      // Force map to update size
+      setTimeout(function () {
+        map.invalidateSize();
+      }, 100);
+
+      // State
+      const markersById = {};
+      const routeLines = [];
+      let pathPolyline = null;
+      let pathMarkerIds = [];
+      let distancePopup = null;
+
+      function createIcon(extraClass) {
+        return L.divIcon({
+          className: 'city-marker ' + (extraClass || ''),
+          iconSize: [16, 16],
+          iconAnchor: [8, 8],
+          popupAnchor: [0, -10]
+        });
+      }
+
+      function clearMarkers() {
+        Object.keys(markersById).forEach(function (k) {
+          map.removeLayer(markersById[k]);
+          delete markersById[k];
+        });
+      }
+
+      function clearRoutes() {
+        routeLines.forEach(function (line) {
+          map.removeLayer(line);
+        });
+        routeLines.length = 0;
+      }
+
+      function clearPath() {
+        if (pathPolyline) {
+          map.removeLayer(pathPolyline);
+          pathPolyline = null;
+        }
+        if (distancePopup) {
+          map.closePopup(distancePopup);
+          distancePopup = null;
+        }
+        pathMarkerIds.forEach(function (id) {
+          if (markersById[id]) {
+            markersById[id].setIcon(createIcon());
+          }
+        });
+        pathMarkerIds = [];
+      }
+
+      function upsertCity(id, name, lat, lon) {
+        if (lat === null || lon === null || lat === undefined || lon === undefined) return;
+        if (isNaN(lat) || isNaN(lon)) return;
+
+        var key = String(id);
+        var popup = '<b>' + name + '</b><br><small>' + id + '</small>';
+
+        if (markersById[key]) {
+          markersById[key].setLatLng([lat, lon]);
+          markersById[key].setPopupContent(popup);
+        } else {
+          var marker = L.marker([lat, lon], { icon: createIcon() });
+          marker.bindPopup(popup);
+          marker.addTo(map);
+          markersById[key] = marker;
+        }
+      }
+
+      function addRoute(fromId, toId, fromLat, fromLon, toLat, toLon, distance) {
+        if (fromLat === null || toLat === null) return;
+        if (isNaN(fromLat) || isNaN(toLat)) return;
+
+        var line = L.polyline([[fromLat, fromLon], [toLat, toLon]], {
+          color: '#94a3b8',
+          weight: 2,
+          opacity: 0.5,
+          dashArray: '5, 8'
+        });
+        line.addTo(map);
+        routeLines.push(line);
+      }
+
+      function highlightPath(cityIds, totalDistance) {
+        clearPath();
+
+        if (!cityIds || cityIds.length < 2) return;
+
+        var latLngs = [];
+        cityIds.forEach(function (id) {
+          var marker = markersById[String(id)];
+          if (marker) {
+            latLngs.push(marker.getLatLng());
+          }
+        });
+
+        if (latLngs.length < 2) return;
+
+        // Draw path
+        pathPolyline = L.polyline(latLngs, {
+          color: '#f5576c',
+          weight: 5,
+          opacity: 0.9
+        });
+        pathPolyline.addTo(map);
+
+        // Highlight start
+        var startId = String(cityIds[0]);
+        if (markersById[startId]) {
+          markersById[startId].setIcon(createIcon('start'));
+          pathMarkerIds.push(startId);
+        }
+
+        // Highlight end
+        var endId = String(cityIds[cityIds.length - 1]);
+        if (markersById[endId]) {
+          markersById[endId].setIcon(createIcon('end'));
+          pathMarkerIds.push(endId);
+        }
+
+        // Highlight middle
+        for (var i = 1; i < cityIds.length - 1; i++) {
+          var id = String(cityIds[i]);
+          if (markersById[id]) {
+            markersById[id].setIcon(createIcon('highlighted'));
+            pathMarkerIds.push(id);
+          }
+        }
+
+        // Fit bounds
+        map.fitBounds(pathPolyline.getBounds().pad(0.15));
+
+        // Show distance
+        var midIdx = Math.floor(latLngs.length / 2);
+        distancePopup = L.popup({ closeButton: false })
+          .setLatLng(latLngs[midIdx])
+          .setContent('<div class="route-info">🚗 ' + totalDistance.toFixed(1) + ' km</div>')
+          .openOn(map);
+      }
+
+      function fitToMarkers() {
+        var pts = [];
+        Object.keys(markersById).forEach(function (k) {
+          pts.push(markersById[k].getLatLng());
+        });
+        if (pts.length === 0) return;
+        map.fitBounds(L.latLngBounds(pts).pad(0.2));
+      }
+
+      // Expose API
+      window.TravelRoutePlannerMap = {
+        clearMarkers: clearMarkers,
+        clearRoutes: clearRoutes,
+        clearPath: clearPath,
+        upsertCity: upsertCity,
+        addRoute: addRoute,
+        highlightPath: highlightPath,
+        fitToMarkers: fitToMarkers,
+        invalidateSize: function () { map.invalidateSize(); }
+      };
+
+    });
+  </script>
+</body>
+
+</html>

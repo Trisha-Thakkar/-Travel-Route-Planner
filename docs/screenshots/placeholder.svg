@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#fff5ee"/>
+  <rect x="40" y="40" width="880" height="460" rx="24" fill="#ffffff" stroke="#FF6A00" stroke-width="6"/>
+  <text x="480" y="270" text-anchor="middle" font-family="Segoe UI, Arial" font-size="42" font-weight="700" fill="#FF6A00">Screenshot Placeholder</text>
+</svg>

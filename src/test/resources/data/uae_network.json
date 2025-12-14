@@ -1,0 +1,23 @@
+{
+  "cities": [
+    { "id": "AUH", "name": "Abu Dhabi", "x": 140, "y": 420 },
+    { "id": "DXB", "name": "Dubai", "x": 380, "y": 320 },
+    { "id": "SHJ", "name": "Sharjah", "x": 440, "y": 280 },
+    { "id": "AJM", "name": "Ajman", "x": 470, "y": 250 },
+    { "id": "RAK", "name": "Ras Al Khaimah", "x": 520, "y": 180 },
+    { "id": "FUJ", "name": "Fujairah", "x": 590, "y": 300 },
+    { "id": "AIN", "name": "Al Ain", "x": 300, "y": 440 }
+  ],
+  "routes": [
+    { "from": "AUH", "to": "DXB", "distance": 140.0 },
+    { "from": "DXB", "to": "SHJ", "distance": 25.0 },
+    { "from": "SHJ", "to": "AJM", "distance": 15.0 },
+    { "from": "AJM", "to": "RAK", "distance": 85.0 },
+    { "from": "SHJ", "to": "RAK", "distance": 95.0 },
+    { "from": "RAK", "to": "FUJ", "distance": 120.0 },
+    { "from": "SHJ", "to": "FUJ", "distance": 110.0 },
+    { "from": "AUH", "to": "AIN", "distance": 160.0 },
+    { "from": "AIN", "to": "DXB", "distance": 130.0 },
+    { "from": "AIN", "to": "FUJ", "distance": 210.0 }
+  ]
+}

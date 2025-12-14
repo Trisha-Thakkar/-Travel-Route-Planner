@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.travelrouteplanner.ui.controller.MainController">
+
+  <left>
+    <VBox fx:id="sidebar" spacing="10" prefWidth="220" styleClass="sidebar">
+      <padding>
+        <Insets top="16" right="12" bottom="16" left="12"/>
+      </padding>
+
+      <Label text="Actions" styleClass="section-title" />
+
+      <Button fx:id="importButton" text="Import JSON" onAction="#onImportJson" mnemonicParsing="true" />
+      <Button fx:id="exportButton" text="Export JSON" onAction="#onExportJson" mnemonicParsing="true" />
+      <Separator />
+      <Button fx:id="loadButton" text="Load (SQLite)" onAction="#onLoadSqlite" mnemonicParsing="true" />
+      <Button fx:id="saveButton" text="Save (SQLite)" onAction="#onSaveSqlite" mnemonicParsing="true" />
+      <Separator />
+      <Button fx:id="sampleButton" text="Load UAE Sample" onAction="#onLoadUaeSample" mnemonicParsing="true" />
+      <Button fx:id="clearButton" text="Clear Graph" onAction="#onClearGraph" mnemonicParsing="true" />
+
+      <Region VBox.vgrow="ALWAYS" />
+
+      <Label text="Tip: Drag nodes in the canvas" wrapText="true" styleClass="hint" />
+    </VBox>
+  </left>
+
+  <center>
+    <TabPane tabClosingPolicy="UNAVAILABLE">
+      <tabs>
+        <Tab text="Map">
+          <content>
+            <StackPane styleClass="canvas-container">
+              <WebView fx:id="mapWebView" />
+            </StackPane>
+          </content>
+        </Tab>
+        <Tab text="Graph">
+          <content>
+            <StackPane styleClass="canvas-container">
+              <Pane fx:id="graphPane" minWidth="600" minHeight="400" />
+            </StackPane>
+          </content>
+        </Tab>
+      </tabs>
+    </TabPane>
+  </center>
+
+  <right>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="right-panel-scroll">
+      <content>
+        <VBox fx:id="rightPanel" spacing="12" prefWidth="300" styleClass="right-panel">
+          <padding>
+            <Insets top="16" right="12" bottom="16" left="12"/>
+          </padding>
+
+          <Label text="Graph Editor" styleClass="section-title" />
+
+          <TitledPane text="Add Location" expanded="true">
+            <content>
+              <VBox spacing="8">
+                <padding>
+                  <Insets top="8" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="Select from list" />
+                <ComboBox fx:id="citySelectCombo" promptText="Choose a location..." maxWidth="Infinity" />
+                <Label text="Or enter custom" styleClass="hint" />
+                <TextField fx:id="cityNameField" promptText="Type custom location name" />
+                <Button fx:id="addCityButton" text="Add Location" onAction="#onAddCity" maxWidth="Infinity" />
+              </VBox>
+            </content>
+          </TitledPane>
+
+          <TitledPane text="Add Route" expanded="true">
+            <content>
+              <VBox spacing="8">
+                <padding>
+                  <Insets top="8" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="From" />
+                <ComboBox fx:id="routeFromCombo" maxWidth="Infinity" />
+                <Label text="To" />
+                <ComboBox fx:id="routeToCombo" maxWidth="Infinity" />
+                <Label text="Distance (km)" />
+                <TextField fx:id="distanceField" promptText="Auto-calculated if empty" />
+                <Button fx:id="addRouteButton" text="Add Route" onAction="#onAddRoute" maxWidth="Infinity" />
+              </VBox>
+            </content>
+          </TitledPane>
+
+          <TitledPane text="Find Shortest Path" expanded="true">
+            <content>
+              <VBox spacing="8">
+                <padding>
+                  <Insets top="8" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="Algorithm" styleClass="hint" />
+                <ComboBox fx:id="algorithmCombo" maxWidth="Infinity" />
+                <Label fx:id="algorithmInfoLabel" text="O(E log V)" styleClass="hint" />
+                <Separator />
+                <Label text="Start Location" />
+                <ComboBox fx:id="pathStartCombo" maxWidth="Infinity" />
+                <Label text="End Location" />
+                <ComboBox fx:id="pathEndCombo" maxWidth="Infinity" />
+                <Button fx:id="findPathButton" text="Find Shortest Path" onAction="#onFindPath" maxWidth="Infinity" />
+                <Label fx:id="totalDistanceLabel" text="Total: -" styleClass="total" />
+                <ListView fx:id="pathListView" prefHeight="150" />
+              </VBox>
+            </content>
+          </TitledPane>
+
+        </VBox>
+      </content>
+    </ScrollPane>
+  </right>
+
+</BorderPane>
